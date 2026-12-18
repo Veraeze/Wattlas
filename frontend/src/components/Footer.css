@@ -1,0 +1,14 @@
+.site-footer {
+  max-width: var(--page);
+  margin: 96px auto 0;
+  padding: 28px var(--gutter) 40px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.site-footer p {
+  margin: 0;
+  max-width: 80ch;
+}
+.site-footer a {
+  color: var(--ink-2);
+}

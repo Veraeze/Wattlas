@@ -1,0 +1,36 @@
+.locator {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+.locator-sea {
+  fill: var(--sea);
+}
+.locator-land {
+  fill: var(--land-empty);
+  stroke: var(--sea);
+  stroke-width: 0.8;
+}
+.locator-target {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+.locator-ring {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1;
+}
+.locator-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 320px;
+  border-radius: 50%;
+  background: var(--sea);
+  color: var(--ink-3);
+  font-size: 13px;
+  text-align: center;
+  padding: 40px;
+}

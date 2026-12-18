@@ -1,0 +1,55 @@
+.world-map {
+  position: relative;
+}
+.world-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map-sphere {
+  fill: var(--sea);
+  stroke: var(--ink-4);
+  stroke-width: 0.8;
+}
+.map-graticule {
+  fill: none;
+  stroke: var(--graticule);
+  stroke-width: 0.6;
+}
+.country {
+  stroke: var(--sea);
+  stroke-width: 0.5;
+  cursor: pointer;
+  transition: fill 240ms ease;
+}
+.country-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.map-tip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  min-width: 140px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  font-size: 13px;
+}
+.map-tip strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+}
+.map-tip-value {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.map-tip-missing,
+.map-tip-year {
+  color: var(--ink-3);
+}

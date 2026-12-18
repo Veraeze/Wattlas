@@ -1,0 +1,84 @@
+:root {
+  /* A night atlas: near-black ground, warm off-white type, colour kept for data. */
+  --paper: #131416;
+  --paper-deep: #1e2023;
+  --sea: #131416;
+  --land-empty: #24262a;
+  --graticule: #1d1f22;
+  --ink: #ece6da;
+  --ink-2: #b5aea2;
+  --ink-3: #8c867c;
+  --ink-4: #4a4843;
+  --shadow: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --hatch: repeating-linear-gradient(45deg, var(--land-empty) 0 3px, var(--ink-4) 3px 4px);
+
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Archivo Variable', system-ui, sans-serif;
+
+  --page: 1240px;
+  --gutter: 40px;
+
+  color-scheme: dark;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.soon {
+  padding-top: 48px;
+}
+.soon h1 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 64px;
+  letter-spacing: -0.03em;
+}
+.soon p {
+  max-width: 40ch;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

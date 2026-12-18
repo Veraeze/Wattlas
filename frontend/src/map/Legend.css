@@ -1,0 +1,55 @@
+.legend {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.legend-title {
+  font-size: 13px;
+  color: var(--ink);
+}
+.legend-steps {
+  display: flex;
+}
+.legend-step {
+  position: relative;
+  width: 44px;
+}
+.legend-step i {
+  display: block;
+  height: 10px;
+  margin-right: 2px;
+}
+.legend-step:first-child i {
+  border-radius: 3px 0 0 3px;
+}
+.legend-step:last-child i {
+  border-radius: 0 3px 3px 0;
+}
+.legend-step span {
+  position: absolute;
+  top: 14px;
+  right: 1px;
+  transform: translateX(50%);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.legend-extra {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+.legend-extra span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-extra i {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+}
+.legend-hatch {
+  background: var(--hatch);
+}

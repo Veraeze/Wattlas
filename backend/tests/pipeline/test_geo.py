@@ -4,7 +4,7 @@ from shapely.geometry import shape
 
 from pipeline.geo import build_outline
 
-from .conftest import outline_dict
+from ..conftest import outline_dict
 
 
 def _outline(tmp_path):

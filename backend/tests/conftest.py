@@ -102,12 +102,34 @@ def outline_dict() -> dict:
     ]}
 
 
-@pytest.fixture
-def raw_dir(tmp_path: Path) -> Path:
-    raw = tmp_path / "raw"
-    raw.mkdir()
+def write_raw(raw: Path) -> Path:
+    raw.mkdir(parents=True, exist_ok=True)
     energy_frame().to_csv(raw / "owid_energy.csv", index=False)
     co2_frame().to_csv(raw / "owid-co2-data.csv", index=False)
     ember_frame().to_csv(raw / "release_generation_yearly_global.csv", index=False)
     (raw / "ne_50m_admin_0_countries.geojson").write_text(json.dumps(outline_dict()))
     return raw
+
+
+@pytest.fixture
+def raw_dir(tmp_path: Path) -> Path:
+    return write_raw(tmp_path / "raw")
+
+
+@pytest.fixture(scope="session")
+def fixture_data_dir(tmp_path_factory) -> Path:
+    """Processed files built by the real pipeline from the small raw files above."""
+    from pipeline.build import build
+
+    root = tmp_path_factory.mktemp("fixture")
+    build(write_raw(root / "raw"), root / "processed", verify=False)
+    return root / "processed"
+
+
+@pytest.fixture(scope="session")
+def client(fixture_data_dir):
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    return TestClient(create_app(fixture_data_dir))

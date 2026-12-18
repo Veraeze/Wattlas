@@ -5,7 +5,7 @@ import pytest
 
 from pipeline.build import BuildFailed, build
 
-from .conftest import energy_frame
+from ..conftest import energy_frame
 
 OUTPUTS = ["entities.parquet", "indicators.parquet", "sources.parquet", "observations.parquet",
            "world.geojson", "manifest.json"]

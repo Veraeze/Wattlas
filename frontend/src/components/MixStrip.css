@@ -1,0 +1,97 @@
+.mix-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+.mix-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+}
+.mix-total {
+  font-size: 14px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.mix-bar {
+  display: flex;
+  gap: 2px;
+  height: 30px;
+}
+.mix-seg {
+  position: relative;
+  min-width: 2px;
+  border-radius: 2px;
+}
+.mix-seg:first-child {
+  border-radius: 4px 2px 2px 4px;
+}
+.mix-seg:last-child {
+  border-radius: 2px 4px 4px 2px;
+}
+.mix-seg-label {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.mix-seg-label strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.mix-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.mix-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mix-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.mix-key span {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.mix-source {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.mix-bar-empty {
+  height: 30px;
+  border-radius: 4px;
+  background: var(--hatch);
+}
+.mix-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+@media (max-width: 720px) {
+  .mix-seg-label {
+    display: none;
+  }
+  .mix-seg.wide .mix-seg-label {
+    display: flex;
+  }
+}
