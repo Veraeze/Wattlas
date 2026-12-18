@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Raw downloads stay on your machine (about 45 MB). Only the small processed files are committed.
+backend/data/raw/*
+!backend/data/raw/.gitkeep
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+
+# Frontend (later milestones)
+node_modules/
+dist/
