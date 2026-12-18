@@ -71,7 +71,7 @@ describe('chart helpers', () => {
 describe('transition', () => {
   it('sums wind and solar for the headline', () => {
     expect(windSolarSentence(worldTransition as SeriesResponse)).toBe(
-      'Wind and solar made 17% of the world’s electricity in 2025, up from 5% in 2015.',
+      'Wind and solar made 17% of the world’s electricity in 2025, up from 4.5% in 2015.',
     )
   })
   it('ranks only sizeable power systems', () => {
@@ -81,5 +81,15 @@ describe('transition', () => {
     for (let i = 1; i < shifts.length; i++) expect(shifts[i].change).toBeLessThanOrEqual(shifts[i - 1].change)
     const big = new Set(mapGeneration.values.filter((v) => (v.value ?? 0) >= 10).map((v) => v.code))
     expect(shifts.every((s) => big.has(s.code))).toBe(true)
+  })
+})
+
+describe('transition headline for small shares', () => {
+  it('says less than 1% instead of 0%', () => {
+    const s = series({
+      'electricity.wind.share': [[2015, 0], [2025, 0]],
+      'electricity.solar.share': [[2015, 0.01], [2025, 0.4]],
+    })
+    expect(windSolarSentence(s)).toBe('Wind and solar made less than 1% of Testland’s electricity in 2025.')
   })
 })

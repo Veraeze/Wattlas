@@ -52,6 +52,7 @@ class Indicator:
     source_id: str
     base: str | None = None   # what a percentage is a share of
     signed: bool = False      # True when negative values are valid
+    zero_is_blank: bool = False  # a 0 here can only mean "not reported"
     decimals: int = 1
 
 
@@ -115,9 +116,12 @@ def _build() -> list[Indicator]:
     add = out.append
 
     # Total energy (primary energy, substitution method)
-    add(Indicator("energy.total", "energy", "Total energy", "TWh", "owid_energy", "total_energy_twh", "eia_ei", decimals=0))
+    # A place where people live cannot use zero energy: OWID writes 0 for a few
+    # territories it has no figure for (Tuvalu, Réunion...), so 0 is dropped.
+    add(Indicator("energy.total", "energy", "Total energy", "TWh", "owid_energy", "total_energy_twh", "eia_ei",
+                  decimals=0, zero_is_blank=True))
     add(Indicator("energy.per_capita", "energy", "Energy per person", "kWh", "owid_energy",
-                  "total_energy_per_capita_kwh", "eia_ei", decimals=0))
+                  "total_energy_per_capita_kwh", "eia_ei", decimals=0, zero_is_blank=True))
     for key, label in ENERGY_SOURCES.items():
         raw = ENERGY_RAW_PREFIX[key]
         add(Indicator(f"energy.{key}.twh", "energy", label, "TWh", "owid_energy", f"{raw}_energy_twh", "energy_institute"))

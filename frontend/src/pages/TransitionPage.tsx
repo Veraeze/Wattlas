@@ -10,6 +10,7 @@ import { biggestShifts, type Shift } from '../lib/shifts'
 import { points, SINCE, WIND_SOLAR, windSolarSentence } from '../lib/sentence'
 import { SOURCE_COLOR } from '../lib/sources'
 import './TransitionPage.css'
+import { useTitle } from '../lib/title'
 
 const WORLD = 'OWID_WRL'
 const GROUPS = [
@@ -24,15 +25,16 @@ const CAPACITY = [
 const INDICATORS = [...GROUPS.map((g) => g.key), ...WIND_SOLAR, ...CAPACITY.map((c) => c.key)]
 
 export function TransitionPage() {
+  useTitle('Transition')
   const code = codesFrom(useLocation().search)[0] ?? WORLD
   const series = useApi(() => api.series(code, INDICATORS), `transition ${code}`)
   const meta = useApi(api.meta, 'meta')
   const mapYear = meta.state === 'ready' ? meta.data.indicators.find((i) => i.id === 'electricity.low_carbon.share')?.map_year ?? null : null
 
-  if (series.state === 'loading') return <main className="page transition-page" aria-busy="true" />
+  if (series.state === 'loading') return <main id="main" tabIndex={-1} className="page transition-page" aria-busy="true" />
   if (series.state === 'error')
     return (
-      <main className="page transition-page">
+      <main id="main" tabIndex={-1} className="page transition-page">
         <p className="compare-error">{series.message}</p>
         <Link to="/transition">Back to the world</Link>
       </main>
@@ -44,7 +46,7 @@ export function TransitionPage() {
   const capacity = CAPACITY.filter((c) => points(s, c.key).some((p) => p.value > 0))
 
   return (
-    <main className={series.stale ? 'page transition-page is-loading' : 'page transition-page'}>
+    <main id="main" tabIndex={-1} className={series.stale ? 'page transition-page is-loading' : 'page transition-page'}>
       <section className="transition-head">
         <div className="transition-place">
           <span>{s.entity.name}</span>

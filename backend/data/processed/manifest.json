@@ -36,7 +36,7 @@
     "countries": 221,
     "countries_with_energy_mix": 79,
     "indicators": 68,
-    "observations": 475799,
+    "observations": 475443,
     "map_shapes": 235
   },
   "years": {
@@ -113,16 +113,16 @@
       "sha256": "5e1c82a66e2914c3418a1a36f652549f0d57fd52e5c846ac1b8f782a3e083657"
     },
     "indicators.parquet": {
-      "bytes": 7267,
-      "sha256": "0d16d6c88037be992a7cbb630e736769b04e9014b2f40d32ab7092005f968740"
+      "bytes": 7783,
+      "sha256": "4aa5506e8a25f9a9b9a298755ab5f19fb457cbc190691093b065d915c6799985"
     },
     "sources.parquet": {
       "bytes": 3937,
       "sha256": "419efdc87114f186e1f9537056410f9cd5041b5abea11f8aeedc403ac9cf4528"
     },
     "observations.parquet": {
-      "bytes": 1652110,
-      "sha256": "b98ac87496f5ce46f8d8b8063d5d2ed2985da970619d373be9694da5277d5997"
+      "bytes": 1650022,
+      "sha256": "89e38f93f1ac9c863340a62e8051f204929b3838a897db70cc0f601a35cfbcd8"
     },
     "world.geojson": {
       "bytes": 458454,

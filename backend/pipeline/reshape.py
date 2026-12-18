@@ -18,6 +18,8 @@ def _melt_owid(frame: pd.DataFrame, indicators: list[Indicator]) -> pd.DataFrame
     long = coded.melt(id_vars=["entity_code", "year"], value_vars=list(by_column),
                       var_name="column", value_name="value").dropna(subset=["value"])
     long["indicator_id"] = long["column"].map({c: i.id for c, i in by_column.items()})
+    blank_if_zero = long["column"].map({c: i.zero_is_blank for c, i in by_column.items()})
+    long = long.loc[~(blank_if_zero & (long["value"] == 0))]
     min_year = long["column"].map({c: MIN_YEAR[i.family] for c, i in by_column.items()})
     return long.loc[long["year"] >= min_year, COLUMNS]
 

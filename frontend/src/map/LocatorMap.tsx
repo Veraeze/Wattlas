@@ -23,7 +23,11 @@ export function LocatorMap({ outline, code }: { outline: Outline; code: string }
     const [tx, ty] = projection.translate()
     projection.translate([tx + SIZE / 2 - (x0 + x1) / 2, ty + SIZE / 2 - (y0 + y1) / 2])
     const path = geoPath(projection)
+    // Small islands stay a speck even at the closest zoom: circle them.
+    const [[a0, b0], [a1, b1]] = path.bounds(target)
+    const tiny = Math.max(a1 - a0, b1 - b0) < 14
     return {
+      tiny,
       others: outline.features.filter((f) => f !== target).map((f, i) => ({ key: i, d: path(f) ?? '' })),
       target: path(target) ?? '',
     }
@@ -43,6 +47,7 @@ export function LocatorMap({ outline, code }: { outline: Outline; code: string }
           <path key={o.key} d={o.d} className="locator-land" />
         ))}
         <path d={drawing.target} className="locator-target" />
+        {drawing.tiny && <circle cx={SIZE / 2} cy={SIZE / 2} r={18} className="locator-marker" />}
       </g>
       <circle cx={SIZE / 2} cy={SIZE / 2} r={SIZE / 2 - 2} className="locator-ring" />
     </svg>

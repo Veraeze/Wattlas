@@ -34,3 +34,9 @@
   text-align: center;
   padding: 40px;
 }
+
+.locator-marker {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}

@@ -11,6 +11,7 @@ import { formatPeople } from '../lib/format'
 import { electricitySentence } from '../lib/sentence'
 import { LocatorMap } from '../map/LocatorMap'
 import './CountryPage.css'
+import { useTitle } from '../lib/title'
 
 const History = lazy(() => import('./CountryHistory').then((m) => ({ default: m.History })))
 
@@ -41,11 +42,12 @@ export function CountryPage({ code }: { code: string }) {
   const profile = useApi(() => api.profile(code, year), `profile ${code} ${year}`)
   const outline = useApi(api.outline, 'outline')
   const meta = useApi(api.meta, 'meta')
+  useTitle(profile.state === 'ready' ? profile.data.entity.name : null)
 
-  if (profile.state === 'loading') return <main className="page country-page" aria-busy="true" />
+  if (profile.state === 'loading') return <main id="main" tabIndex={-1} className="page country-page" aria-busy="true" />
   if (profile.state === 'error')
     return (
-      <main className="page country-page">
+      <main id="main" tabIndex={-1} className="page country-page">
         <p className="country-error">{profile.message}</p>
         <Link to="/">Back to the atlas</Link>
       </main>
@@ -59,7 +61,7 @@ export function CountryPage({ code }: { code: string }) {
   const place = p.entity.kind === 'country' ? p.entity.continent : p.entity.kind === 'continent' ? 'Continent' : 'All countries'
 
   return (
-    <main className={profile.stale ? 'page country-page is-loading' : 'page country-page'}>
+    <main id="main" tabIndex={-1} className={profile.stale ? 'page country-page is-loading' : 'page country-page'}>
       <section className="country-head">
         <div className="country-title">
           <p className="country-place">

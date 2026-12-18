@@ -121,9 +121,26 @@ describe('transition', () => {
   it('leads with the growth of wind and solar and ranks the biggest shifts', async () => {
     window.history.replaceState(null, '', '/transition')
     render(<App />)
-    expect(await screen.findByRole('heading', { level: 1, name: 'Wind and solar made 17% of the world’s electricity in 2025, up from 5% in 2015.' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Wind and solar made 17% of the world’s electricity in 2025, up from 4.5% in 2015.' })).toBeInTheDocument()
     const list = await screen.findByRole('list', { name: /rose most from 2015 to 2024/ })
     expect(within(list).getAllByRole('listitem')).toHaveLength(10)
     expect(within(list).getAllByRole('link')[0]).toHaveTextContent('Portugal')
+  })
+})
+
+describe('page basics', () => {
+  it('names the page in the browser tab and marks the current link', async () => {
+    window.history.replaceState(null, '', '/country/NGA')
+    render(<App />)
+    await screen.findByRole('heading', { level: 1, name: 'Nigeria' })
+    expect(document.title).toBe('Nigeria · Wattlas')
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')
+  })
+
+  it('skips an unknown code on Compare but keeps the rest', async () => {
+    window.history.replaceState(null, '', '/compare?c=XXX')
+    render(<App />)
+    expect(await screen.findByText('No place with code XXX.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Nigeria, Ghana, South Africa' })).toBeInTheDocument()
   })
 })

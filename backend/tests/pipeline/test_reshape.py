@@ -42,3 +42,13 @@ def test_combine_keeps_known_places_sorted():
     out = reshape.combine([part], {"NOR", "NGA"})
     assert out.entity_code.tolist() == ["NGA", "NOR"]
     assert str(out.year.dtype) == "int16"
+
+
+def test_zero_total_energy_means_not_reported(raw_dir):
+    frame = read_csv(raw_dir, "owid_energy", verify=False)
+    nga_2024 = (frame["iso_code"] == "NGA") & (frame["year"] == 2024)
+    frame.loc[nga_2024, ["total_energy_twh", "total_energy_per_capita_kwh"]] = 0.0
+    long = reshape.owid_energy_long(frame)
+    assert _value(long, "NGA", "energy.total", 2024) is None
+    assert _value(long, "NGA", "energy.per_capita", 2024) is None
+    assert _value(long, "NGA", "energy.nuclear.share", 2024) == 0.0  # other zeros are real

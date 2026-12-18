@@ -12,6 +12,7 @@ import { widen } from '../lib/history'
 import { PLACE_COLORS, SUGGESTIONS } from '../lib/places'
 import { codesFrom, navigate, useLocation } from '../lib/router'
 import './ComparePage.css'
+import { useTitle } from '../lib/title'
 
 const MAX = 3
 const FROM = 1990
@@ -39,7 +40,13 @@ function setCodes(codes: string[]) {
 }
 
 export function ComparePage() {
-  const codes = codesFrom(useLocation().search).slice(0, MAX)
+  useTitle('Compare')
+  const asked = codesFrom(useLocation().search).slice(0, MAX)
+  const all = useApi(api.entities, 'entities')
+  // Codes typed into the address that match no place are named and skipped.
+  const known = all.state === 'ready' ? new Set(all.data.map((e) => e.code)) : null
+  const codes = known ? asked.filter((c) => known.has(c)) : []
+  const unknown = known ? asked.filter((c) => !known.has(c)) : []
   const [metric, setMetric] = useState(METRICS[0].id)
   const key = codes.join(',')
   const compare = useApi(() => (codes.length ? api.compare(codes) : Promise.resolve(null)), `compare ${key}`)
@@ -52,7 +59,7 @@ export function ComparePage() {
   const m = METRICS.find((x) => x.id === metric)!
 
   return (
-    <main className="page compare-page">
+    <main id="main" tabIndex={-1} className="page compare-page">
       <section className="compare-head">
         <h1>Compare</h1>
         <div className="compare-picks">
@@ -74,10 +81,11 @@ export function ComparePage() {
             />
           )}
         </div>
+        {unknown.length > 0 && <p className="compare-error">No place with code {unknown.join(' or ')}.</p>}
         {compare.state === 'error' && <p className="compare-error">{compare.message}</p>}
       </section>
 
-      {codes.length === 0 ? (
+      {!known ? null : codes.length === 0 ? (
         <section className="compare-empty">
           <p>Pick up to three places, or start with one of these:</p>
           <div className="compare-suggestions">

@@ -32,10 +32,10 @@ export function windSolarSentence(s: SeriesResponse): string | null {
   const now = sum(last)!
   const then = sum(SINCE)
   const place = s.entity.kind === 'world' ? 'the world’s' : `${s.entity.name}’s`
-  const head = `Wind and solar made ${Math.round(now)}% of ${place} electricity in ${last}`
-  if (then == null || last <= SINCE) return `${head}.`
-  const dir = now >= then ? 'up' : 'down'
-  return `${head}, ${dir} from ${Math.round(then)}% in ${SINCE}.`
+  const pct = (v: number) => (v < 1 ? 'less than 1%' : v < 10 ? `${v.toFixed(1)}%` : `${Math.round(v)}%`)
+  const head = `Wind and solar made ${pct(now)} of ${place} electricity in ${last}`
+  if (then == null || last <= SINCE || pct(then) === pct(now)) return `${head}.`
+  return `${head}, ${now >= then ? 'up' : 'down'} from ${pct(then)} in ${SINCE}.`
 }
 
 function fossilShare(row: MixRow): number {

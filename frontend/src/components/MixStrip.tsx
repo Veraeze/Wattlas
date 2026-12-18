@@ -45,12 +45,19 @@ export function MixStrip({ title, mix, missingText }: Props) {
   }
 
   const parts = foldParts(mix.parts).filter((p) => p.share > 0.05)
+  const total = parts.reduce((sum, p) => sum + p.share, 0)
+  const starts = parts.map((_, i) => (parts.slice(0, i).reduce((sum, p) => sum + p.share, 0) / total) * 100)
   return (
     <section className="mix">
       {head}
       <div className="mix-bar" role="img" aria-label={parts.map((p) => `${SOURCE_LABEL[p.key]} ${pct(p.share)}`).join(', ')}>
-        {parts.map((p) => (
-          <div key={p.key} className={p.share >= 25 ? "mix-seg wide" : "mix-seg"} style={{ flexGrow: p.share, background: SOURCE_COLOR[p.key] }}>
+        {parts.map((p, i) => (
+          <div
+            key={p.key}
+            // Labels near the right edge hang leftwards so they stay inside the page.
+            className={['mix-seg', p.share >= 25 && 'wide', starts[i] > 75 && 'at-end'].filter(Boolean).join(' ')}
+            style={{ flexGrow: p.share, background: SOURCE_COLOR[p.key] }}
+          >
             {p.share >= INLINE_LABEL_MIN && (
               <span className="mix-seg-label">
                 <span>{SOURCE_LABEL[p.key]}</span>

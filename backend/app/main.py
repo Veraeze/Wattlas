@@ -13,7 +13,7 @@ from .store import DataStore
 
 
 def create_app(data_dir: Path = PROCESSED_DIR) -> FastAPI:
-    app = FastAPI(title="Wattlas API", version="0.3.0")
+    app = FastAPI(title="Wattlas API", version="1.0.0")
     app.state.store = DataStore(data_dir)
     # The map outline and long series compress to about a third of their size.
     app.add_middleware(GZipMiddleware, minimum_size=1024)

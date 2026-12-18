@@ -9,10 +9,12 @@ import { navigate } from '../lib/router'
 import { Legend } from '../map/Legend'
 import { WorldMap } from '../map/WorldMap'
 import './AtlasPage.css'
+import { useTitle } from '../lib/title'
 
 const WORLD_FIGURES = ['energy.total', 'electricity.low_carbon.share', 'emissions.electricity_intensity', 'context.population']
 
 export function AtlasPage() {
+  useTitle(null)
   const [indicatorId, setIndicatorId] = useState(MAP_INDICATORS[0].id)
   const [chosenYear, setChosenYear] = useState<number | null>(null)
   const indicator = MAP_INDICATORS.find((i) => i.id === indicatorId)!
@@ -38,7 +40,7 @@ export function AtlasPage() {
   }
 
   return (
-    <main className="atlas page">
+    <main id="main" tabIndex={-1} className="atlas page">
       <section className="atlas-head">
         <h1 className="atlas-headline">
           {headlineValue != null && year && info

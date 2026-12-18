@@ -18,7 +18,7 @@ export default function App() {
       <Header route={route} />
       {route.page === 'atlas' && <AtlasPage />}
       {route.page === 'country' && <CountryPage key={route.code} code={route.code} />}
-      <Suspense fallback={<main className="page" aria-busy="true" />}>
+      <Suspense fallback={<main id="main" tabIndex={-1} className="page" aria-busy="true" />}>
         {route.page === 'compare' && <ComparePage />}
         {route.page === 'transition' && <TransitionPage />}
       </Suspense>

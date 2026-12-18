@@ -82,3 +82,7 @@ input:focus-visible {
     transition: none !important;
   }
 }
+
+main:focus {
+  outline: none;
+}

@@ -42,6 +42,10 @@
   color: var(--ink-2);
   white-space: nowrap;
 }
+.mix-seg.at-end .mix-seg-label {
+  left: auto;
+  right: 0;
+}
 .mix-seg-label strong {
   color: var(--ink);
   font-weight: 600;

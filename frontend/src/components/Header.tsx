@@ -9,11 +9,12 @@ const LINKS = [
   { page: 'transition', path: '/transition', label: 'Transition' },
 ] as const
 
-export function Link({ to, children, className }: { to: string; children: React.ReactNode; className?: string }) {
+export function Link({ to, children, className, current }: { to: string; children: React.ReactNode; className?: string; current?: boolean }) {
   return (
     <a
       href={to}
       className={className}
+      aria-current={current ? 'page' : undefined}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return
         e.preventDefault()
@@ -39,13 +40,16 @@ function Mark() {
 export function Header({ route }: { route: Route }) {
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Link to="/" className="wordmark">
         <Mark />
         <span>Wattlas</span>
       </Link>
       <nav aria-label="Main">
         {LINKS.map((l) => (
-          <Link key={l.page} to={l.path} className={route.page === l.page ? 'nav-link is-current' : 'nav-link'}>
+          <Link key={l.page} to={l.path} current={route.page === l.page} className={route.page === l.page ? 'nav-link is-current' : 'nav-link'}>
             {l.label}
           </Link>
         ))}
