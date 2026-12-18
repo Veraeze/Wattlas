@@ -2,7 +2,7 @@
 
 Interactive atlas of how the world gets its energy. Explore any country's energy mix, electricity generation, oil, gas and coal production and the shift to renewables, with every figure labelled by source and year. Built on Our World in Data and Ember. React + TypeScript, FastAPI, Pandas, Recharts.
 
-Status: Milestone 4 of 6 (frontend shell). The full README arrives with v1.0.
+Status: Milestone 5 of 6 (charts). The full README arrives with v1.0.
 
 ## Data
 

@@ -112,3 +112,8 @@ export interface Meta {
   indicators: IndicatorMeta[]
   default_map_indicator: string
 }
+
+export interface CompareResponse {
+  year: number | null
+  entities: { entity: Entity; metrics: Figure[]; electricity_mix: Mix; energy_mix: Mix }[]
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { api } from '../api/client'
 import type { Figure } from '../api/types'
 import { useApi } from '../api/useApi'
@@ -11,6 +11,8 @@ import { formatPeople } from '../lib/format'
 import { electricitySentence } from '../lib/sentence'
 import { LocatorMap } from '../map/LocatorMap'
 import './CountryPage.css'
+
+const History = lazy(() => import('./CountryHistory').then((m) => ({ default: m.History })))
 
 const FIRST_YEAR = 1990
 
@@ -97,6 +99,10 @@ export function CountryPage({ code }: { code: string }) {
           missingText={`The Energy Institute doesn’t publish a source breakdown of ${name}’s total energy. Electricity, above, shows where its power comes from.`}
         />
       </section>
+
+      <Suspense fallback={<section className="country-history" aria-busy="true" />}>
+        <History entity={p.entity} year={year} onYear={setYear} />
+      </Suspense>
 
       <section className="country-panels">
         <div className="panel">

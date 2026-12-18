@@ -15,7 +15,14 @@ function matches(entities: Entity[], query: string): Entity[] {
   return [...starts, ...contains].slice(0, MAX_RESULTS)
 }
 
-export function Search() {
+interface Props {
+  label?: string                     // accessible name and placeholder
+  onPick?: (entity: Entity) => void  // default: open the country's page
+  exclude?: string[]                 // codes already chosen
+  className?: string
+}
+
+export function Search({ label = 'Find a country', onPick, exclude = [], className }: Props = {}) {
   const entities = useApi(api.entities, 'entities')
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
@@ -23,16 +30,20 @@ export function Search() {
   const listId = useId()
   const input = useRef<HTMLInputElement>(null)
 
+  const excluded = exclude.join()
   const results = useMemo(
-    () => (entities.state === 'ready' ? matches(entities.data, query) : []),
-    [entities, query],
+    () => (entities.state === 'ready' ? matches(entities.data.filter((e) => !excluded.split(',').includes(e.code)), query) : []),
+    [entities, query, excluded],
   )
 
   function go(entity: Entity) {
     setQuery('')
     setOpen(false)
-    input.current?.blur()
-    navigate(`/country/${entity.code}`)
+    if (onPick) onPick(entity)
+    else {
+      input.current?.blur()
+      navigate(`/country/${entity.code}`)
+    }
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -51,7 +62,7 @@ export function Search() {
 
   const showList = open && results.length > 0
   return (
-    <div className="search">
+    <div className={className ? `search ${className}` : 'search'}>
       <svg className="search-icon" viewBox="0 0 16 16" aria-hidden="true">
         <circle cx="7" cy="7" r="4.5" />
         <path d="M10.5 10.5 14 14" />
@@ -60,12 +71,12 @@ export function Search() {
         ref={input}
         type="search"
         role="combobox"
-        aria-label="Find a country"
+        aria-label={label}
         aria-expanded={showList}
         aria-controls={listId}
         aria-activedescendant={showList ? `${listId}-${active}` : undefined}
         aria-autocomplete="list"
-        placeholder="Find a country"
+        placeholder={label}
         value={query}
         onChange={(e) => {
           setQuery(e.target.value)

@@ -13,12 +13,28 @@ import nor from './fixtures/profile-NOR.json'
 import world from './fixtures/profile-world-2024.json'
 import seriesLowCarbon from './fixtures/series-world-lowcarbon.json'
 import seriesOil from './fixtures/series-world-oil.json'
+import compareTrio from './fixtures/compare-NGA-GHA-ZAF.json'
+import mapGeneration from './fixtures/map-generation-2024.json'
+import mapLowCarbon2015 from './fixtures/map-lowcarbon-2015.json'
+import ghaCompare from './fixtures/series-GHA-compare.json'
+import ngaCompare from './fixtures/series-NGA-compare.json'
+import ngaHistory from './fixtures/series-NGA-history.json'
+import zafCompare from './fixtures/series-ZAF-compare.json'
+import worldTransition from './fixtures/series-world-transition.json'
 
 const ROUTES: [RegExp, unknown, number?][] = [
   [/^\/api\/meta$/, meta],
   [/^\/api\/entities$/, entities],
   [/^\/api\/geo\/world$/, outline],
+  [/^\/api\/map\?indicator=electricity\.low_carbon\.share&year=2015/, mapLowCarbon2015],
   [/^\/api\/map\?indicator=electricity\.low_carbon\.share/, mapLowCarbon],
+  [/^\/api\/map\?indicator=electricity\.generation/, mapGeneration],
+  [/^\/api\/compare\?codes=NGA,GHA,ZAF$/, compareTrio],
+  [/^\/api\/entities\/OWID_WRL\/series\?indicators=electricity\.fossil\.share/, worldTransition],
+  [/^\/api\/entities\/NGA\/series\?indicators=electricity\.coal\.share/, ngaHistory],
+  [/^\/api\/entities\/NGA\/series\?indicators=electricity\.low_carbon\.share/, ngaCompare],
+  [/^\/api\/entities\/GHA\/series\?indicators=electricity\.low_carbon\.share/, ghaCompare],
+  [/^\/api\/entities\/ZAF\/series\?indicators=electricity\.low_carbon\.share/, zafCompare],
   [/^\/api\/map\?indicator=production\.oil/, mapOil],
   [/^\/api\/entities\/OWID_WRL\/profile/, world],
   [/^\/api\/entities\/OWID_WRL\/series\?indicators=electricity\.low_carbon\.share/, seriesLowCarbon],

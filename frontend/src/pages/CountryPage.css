@@ -94,3 +94,42 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.country-history {
+  margin-top: 80px;
+  min-height: 200px;
+}
+.history-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.history-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 32px;
+}
+.history-sentence {
+  margin: 0 0 24px;
+  max-width: 44ch;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.history-missing {
+  color: var(--ink-2);
+}
+.history-production {
+  margin-top: 56px;
+}
+.history-production h3 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+}

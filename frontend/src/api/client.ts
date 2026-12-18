@@ -1,4 +1,4 @@
-import type { Entity, MapResponse, Meta, Profile, SeriesResponse } from './types'
+import type { CompareResponse, Entity, MapResponse, Meta, Profile, SeriesResponse } from './types'
 import type { FeatureCollection, Geometry } from 'geojson'
 
 export class ApiError extends Error {
@@ -53,4 +53,5 @@ export const api = {
   profile: (code: string, year?: number | null) => get<Profile>(`/api/entities/${code}/profile${q(year)}`),
   series: (code: string, indicators: string[]) =>
     get<SeriesResponse>(`/api/entities/${code}/series?indicators=${indicators.join(',')}`),
+  compare: (codes: string[]) => get<CompareResponse>(`/api/compare?codes=${codes.join(',')}`),
 }

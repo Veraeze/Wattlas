@@ -86,3 +86,44 @@ describe('country page', () => {
     expect(await screen.findByText('No place with code ZZZ.')).toBeInTheDocument()
   })
 })
+
+describe('history', () => {
+  it('charts how the country’s electricity has changed', async () => {
+    window.history.replaceState(null, '', '/country/NGA')
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Over time' })).toBeInTheDocument()
+    expect(screen.getByText('Fossil fuels made 62% of Nigeria’s electricity in 2000 and 69% in 2025.')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Share of Nigeria’s electricity by source, 2000 to 2025\. In 2025: Gas 69%, Hydro 31%/ })).toBeInTheDocument()
+  })
+})
+
+describe('compare', () => {
+  it('starts from a suggestion and lists the places side by side', async () => {
+    window.history.replaceState(null, '', '/compare')
+    render(<App />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Nigeria, Ghana, South Africa' }))
+    expect(window.location.search).toBe('?c=NGA,GHA,ZAF')
+    expect(await screen.findByRole('button', { name: 'Remove Ghana' })).toBeInTheDocument()
+    const table = await screen.findByRole('table')
+    expect(within(table).getByRole('columnheader', { name: 'South Africa' })).toBeInTheDocument()
+    expect(within(table).getByText('699 g/kWh')).toBeInTheDocument()
+  })
+
+  it('removes a place', async () => {
+    window.history.replaceState(null, '', '/compare?c=NGA,GHA,ZAF')
+    render(<App />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove Ghana' }))
+    expect(window.location.search).toBe('?c=NGA,ZAF')
+  })
+})
+
+describe('transition', () => {
+  it('leads with the growth of wind and solar and ranks the biggest shifts', async () => {
+    window.history.replaceState(null, '', '/transition')
+    render(<App />)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Wind and solar made 17% of the world’s electricity in 2025, up from 5% in 2015.' })).toBeInTheDocument()
+    const list = await screen.findByRole('list', { name: /rose most from 2015 to 2024/ })
+    expect(within(list).getAllByRole('listitem')).toHaveLength(10)
+    expect(within(list).getAllByRole('link')[0]).toHaveTextContent('Portugal')
+  })
+})
