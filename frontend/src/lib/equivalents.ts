@@ -15,7 +15,7 @@ function compact(n: number): string {
   return `${Math.round(n)}`
 }
 
-export function productionHint(figure: Figure): string | null {
+export function productionHint(figure: Pick<Figure, 'indicator' | 'value' | 'status'>): string | null {
   const twh = figure.value
   if (twh == null || twh <= 0 || (figure.status !== 'ok' && figure.status !== 'older_data')) return null
   if (figure.indicator === 'production.oil') {

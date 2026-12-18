@@ -2,6 +2,7 @@ import { geoEqualEarth, geoGraticule10, geoPath } from 'd3-geo'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { useMemo, useRef, useState } from 'react'
 import type { MapResponse, MapValue } from '../api/types'
+import { productionHint } from '../lib/equivalents'
 import { formatWithUnit } from '../lib/format'
 import { colorFor, type MapIndicator } from '../lib/mapIndicators'
 import './WorldMap.css'
@@ -83,22 +84,24 @@ export function WorldMap({ outline, data, indicator, onSelect }: Props) {
         )}
       </svg>
       {hover && data && (
-        <Tooltip x={hover.x} y={hover.y} name={hover.name} value={hovered} unit={data.unit} width={hover.width} />
+        <Tooltip x={hover.x} y={hover.y} name={hover.name} value={hovered} unit={data.unit} indicator={indicator.id} width={hover.width} />
       )}
     </div>
   )
 }
 
-function Tooltip({ x, y, name, value, unit, width }: { x: number; y: number; name: string; value?: MapValue; unit: string; width: number }) {
+function Tooltip({ x, y, name, value, unit, indicator, width }: { x: number; y: number; name: string; value?: MapValue; unit: string; indicator: string; width: number }) {
   let line: string
   if (!value || value.status === 'not_published') line = 'Not reported'
   else if (value.status === 'no_data_for_year') line = `No data for ${value.year} · latest ${value.latest_year}`
   else line = formatWithUnit(value.value ?? 0, unit)
+  const hint = value ? productionHint({ indicator, value: value.value, status: value.status }) : null
   const flip = x > width - 220
   return (
     <div className="map-tip" style={{ left: flip ? x - 16 : x + 16, top: y + 16, transform: flip ? 'translateX(-100%)' : undefined }}>
       <strong>{name}</strong>
       <span className={value?.value == null ? 'map-tip-missing' : 'map-tip-value'}>{line}</span>
+      {hint && <span className="map-tip-hint">{hint}</span>}
       {value?.value != null && <span className="map-tip-year">{value.year}</span>}
     </div>
   )
